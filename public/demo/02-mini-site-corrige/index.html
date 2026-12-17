@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Atelier Horizon — Mini-site corrigé</title>
+  <style>
+    :root{--navy:#08264a;--blue:#0e5f9c;--gold:#d4a63a;--paper:#fbfaf7;--ink:#17304b;--muted:#607186}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.6}
+    .demo-banner{padding:.55rem 1rem;background:#fff1c9;color:#644900;font-size:.82rem;text-align:center}.demo-banner strong{font-weight:900}
+    header{background:var(--navy);color:white}.nav{display:flex;align-items:center;justify-content:space-between;width:min(1180px,calc(100% - 2rem));margin:auto;padding:1rem 0}.brand{font-family:Georgia,serif;font-size:1.45rem;font-weight:700}.nav nav{display:flex;gap:1.2rem}.nav a{color:#e8f1fa;text-decoration:none}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;width:min(1180px,calc(100% - 2rem));min-height:650px;margin:auto;padding:5rem 0}.hero h1{margin:0;font-family:Georgia,serif;font-size:clamp(3rem,7vw,6rem);line-height:.98}.hero p{max-width:620px;color:var(--muted);font-size:1.25rem}.cta{display:inline-flex;margin-top:1rem;padding:.9rem 1.25rem;border:2px solid var(--gold);border-radius:10px;background:var(--navy);box-shadow:0 12px 30px rgba(8,38,74,.2);color:white;font-weight:900;text-decoration:none}.cta:focus,.cta:hover{background:var(--blue);outline:3px solid rgba(212,166,58,.35);outline-offset:3px}
+    .art{position:relative;min-height:390px}.shape{position:absolute;border-radius:50%;background:#c9d6e2}.shape.one{top:0;left:15%;width:220px;height:220px}.shape.two{right:5%;bottom:0;width:270px;height:330px;border-radius:160px 160px 20px 20px;background:var(--navy)}.shape.three{bottom:0;left:5%;width:260px;height:150px;border-radius:12px;background:#e7e3dc}.dots{position:absolute;top:48%;left:0;display:grid;grid-template-columns:repeat(4,8px);gap:28px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+    #contact{padding:4rem 1rem;background:var(--navy);color:white;text-align:center}#contact h2{font-size:2.2rem}#contact p{color:#c9d8e7}.test-ok{display:inline-flex;padding:.5rem .75rem;border-radius:999px;background:#d9f7e7;color:#17613b;font-weight:850}
+    @media(max-width:800px){.nav nav{display:none}.hero{grid-template-columns:1fr;padding:3rem 0}.art{min-height:330px}}
+  </style>
+</head>
+<body>
+  <div class="demo-banner"><strong>SUPPORT B — PAGE CORRIGÉE :</strong> cliquez sur le bouton pour vérifier la navigation vers la section de contact.</div>
+  <header><div class="nav"><div class="brand">Atelier Horizon</div><nav aria-label="Navigation"><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#contact">Contact</a></nav></div></header>
+  <main>
+    <section class="hero" id="accueil">
+      <div><p>Présentation d'activité</p><h1>Atelier Horizon</h1><p>Des solutions simples pour mieux présenter votre activité.</p><a class="cta" href="#contact" id="cta-information">Demander une information</a></div>
+      <div class="art" aria-hidden="true"><div class="shape one"></div><div class="shape two"></div><div class="shape three"></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </section>
+    <section id="contact"><span class="test-ok">✓ Destination atteinte</span><h2>Demander une information</h2><p>Le bouton conduit correctement vers cette section. Aucun formulaire réel et aucune donnée personnelle ne sont utilisés dans cette démonstration.</p></section>
+  </main>
+</body>
+</html>

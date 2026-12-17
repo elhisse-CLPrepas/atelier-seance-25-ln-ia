@@ -1,0 +1,75 @@
+{
+  "projet": "Challenge 100 Jours LN-IA — Relance Automne 2026",
+  "cadre": "LAB-NUMERIQUE-IA",
+  "module": {
+    "numero": 7,
+    "titre": "Synthèse, portfolio professionnel et présentation finale",
+    "semaines": [
+      13,
+      14
+    ],
+    "seances": [
+      25,
+      26,
+      27,
+      28
+    ],
+    "seance_finale": "2026-12-28",
+    "finalistes_maximum": 4
+  },
+  "version_pack": "V1",
+  "statut_pack": "Calendrier adapté. Horaire, modalité, jury et finalistes à confirmer par l’organisation.",
+  "statut_programme_cadre": "Contenu pédagogique validé",
+  "pilote_humain": "Prof. Abderrahman El Hisse",
+  "conventions": {
+    "portfolio": "07-portfolio/",
+    "preuves_minimum": 6,
+    "preuves_maximum": 10,
+    "github_obligatoire": false,
+    "nouveau_developpement_obligatoire": false,
+    "publication_automatique": false,
+    "validation_humaine_obligatoire": true
+  },
+  "seances_detail": [
+    {
+      "numero": 25,
+      "action": "selectionner",
+      "preuve": "preuve-25-selection-preuves.md",
+      "date": "2026-12-18",
+      "index_documentaire": "01-SEANCES/S25/README.md",
+      "modele_preuve": "01-SEANCES/S25/preuve-25.md"
+    },
+    {
+      "numero": 26,
+      "action": "synthetiser",
+      "preuve": "preuve-26-portfolio-v1.md",
+      "date": "2026-12-21",
+      "index_documentaire": "01-SEANCES/S26/README.md",
+      "modele_preuve": "01-SEANCES/S26/preuve-26.md"
+    },
+    {
+      "numero": 27,
+      "action": "preparer et preselectionner",
+      "preuve": "preuve-27-pitch-progression.md",
+      "date": "2026-12-25",
+      "index_documentaire": "01-SEANCES/S27/README.md",
+      "modele_preuve": "01-SEANCES/S27/preuve-27.md"
+    },
+    {
+      "numero": 28,
+      "action": "presenter et valider",
+      "preuve": "preuve-28-portfolio-final-validation.md",
+      "date": "2026-12-28",
+      "index_documentaire": "01-SEANCES/S28/README.md",
+      "modele_preuve": "01-SEANCES/S28/preuve-28.md"
+    }
+  ],
+  "inventaire": {
+    "fichiers": 56,
+    "packs_seances": 4,
+    "guides": 5,
+    "modeles": 5,
+    "statut_controle": "Liens entre les documents contrôlés"
+  },
+  "date_mise_a_jour": "2026-12-15"
+}

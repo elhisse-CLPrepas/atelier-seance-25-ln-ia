@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fiche de preuve — Correction du bouton</title>
+  <style>
+    :root{--navy:#061b38;--blue:#0b4f84;--cyan:#1aabc8;--gold:#d9aa3c;--paper:#f6f8fb;--ink:#182d45;--muted:#62738a;--line:#d7e0e9}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.6}.hero{padding:3rem 1rem;background:linear-gradient(135deg,var(--navy),var(--blue));color:white}.shell{width:min(1050px,calc(100% - 2rem));margin:auto}.kicker{color:#8de8f6;font-size:.72rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.hero h1{margin:.3rem 0;font-size:clamp(2.3rem,6vw,4.6rem);line-height:1}.hero p{max-width:760px;color:#cfdeec}
+    main{padding:3rem 0}.status{display:inline-flex;padding:.4rem .7rem;border-radius:999px;background:#fff1bd;color:#624800;font-size:.73rem;font-weight:900}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}.card{padding:1.2rem;border:1px solid var(--line);border-radius:18px;background:white}.card h2{margin:.1rem 0 .5rem;color:var(--blue);font-size:1.1rem}.card p{margin:0;color:var(--muted)}.wide{grid-column:1/-1}.evidence{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.evidence figure{margin:0}.evidence img{width:100%;border:1px solid var(--line);border-radius:14px}.evidence iframe{width:100%;height:330px;border:1px solid var(--line);border-radius:14px;background:white}.evidence figcaption{margin-top:.5rem;color:var(--muted);font-size:.82rem}.test{width:100%;border-collapse:collapse}.test th,.test td{padding:.7rem;border:1px solid var(--line);text-align:left}.test th{background:var(--navy);color:white}.success{color:#137242;font-weight:900}.conclusion{margin-top:1rem;padding:1.2rem;border-left:5px solid var(--gold);background:#fff7db}.conclusion strong{color:#745200}@media(max-width:760px){.grid,.evidence{grid-template-columns:1fr}.wide{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <header class="hero"><div class="shell"><p class="kicker">Support C · Preuve documentée</p><h1>Correction du bouton d'information</h1><p>Cette fiche relie les traces A et B à une contribution, un contrôle, un résultat observé et une compétence.</p><span class="status">EXEMPLE PÉDAGOGIQUE — PAS UNE PREUVE CANDIDAT RÉELLE</span></div></header>
+  <main class="shell">
+    <div class="grid">
+      <article class="card"><h2>Besoin traité</h2><p>Permettre au visiteur de repérer facilement l'appel à l'action et d'atteindre la section d'information.</p></article>
+      <article class="card"><h2>Compétence démontrée</h2><p>Identifier un défaut d'interface, corriger le contraste et vérifier une navigation interne.</p></article>
+      <article class="card"><h2>État initial</h2><p>Le bouton était très peu contrasté. La capture permet d'observer ce défaut visuel, mais ne permet pas de confirmer l'état du lien.</p></article>
+      <article class="card"><h2>Correction réalisée</h2><p>Bouton renforcé avec fond bleu nuit, contour doré, texte blanc, état de focus visible et lien vers <code>#contact</code>.</p></article>
+      <article class="card"><h2>Contribution du candidat</h2><p>Choix du contraste, rédaction du libellé, insertion du lien interne et vérification manuelle du parcours.</p></article>
+      <article class="card"><h2>Rôle de l'IA et contrôle humain</h2><p>L'IA peut proposer une correction CSS. Le candidat choisit la solution, vérifie le rendu, clique sur le bouton et confirme la destination.</p></article>
+      <article class="card wide"><h2>Traces reliées</h2><div class="evidence"><figure><img src="01-capture-etat-initial.webp" alt="Capture initiale montrant un bouton difficile à distinguer"><figcaption>A — Capture initiale : confirme le défaut de contraste.</figcaption></figure><figure><iframe src="02-mini-site-corrige/index.html" title="Mini-site corrigé testable"></iframe><figcaption>B — Production corrigée : permet de tester le bouton et sa destination.</figcaption></figure></div></article>
+      <article class="card wide"><h2>Test observé</h2><table class="test"><thead><tr><th>Action</th><th>Résultat attendu</th><th>Résultat observé</th></tr></thead><tbody><tr><td>Ouvrir la page locale</td><td>La page s'affiche sans dépendance externe</td><td class="success">CONFORME</td></tr><tr><td>Repérer le bouton</td><td>Le bouton est visible et lisible</td><td class="success">CONFORME</td></tr><tr><td>Cliquer sur le bouton</td><td>La section <code>#contact</code> est atteinte</td><td class="success">CONFORME</td></tr></tbody></table></article>
+      <article class="card"><h2>Résultat observé</h2><p>Le bouton est repérable, accessible au clavier et conduit à la section d'information de la page.</p></article>
+      <article class="card"><h2>Limite reconnue</h2><p>La démonstration ne contient pas de formulaire réel. Elle valide uniquement l'affichage et la navigation interne.</p></article>
+    </div>
+    <div class="conclusion"><strong>Pourquoi C est la preuve forte :</strong> la fiche ne remplace pas A et B. Elle les référence, les contextualise et explique ce qu'ils démontrent ensemble.</div>
+  </main>
+</body>
+</html>

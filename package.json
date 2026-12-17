@@ -1,0 +1,22 @@
+{
+  "name": "atelier-seance-25-ln-ia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atelier du Challenge 100 Jours LN-IA · Module 07 · Séance 25 · Automne 2026.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "check": "npm run build && node scripts/verify-build.mjs",
+    "serve:local": "node scripts/serve-local.mjs"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vite": "8.4.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "S25 : serveur local",
+      "type": "shell",
+      "command": "node",
+      "args": [
+        "scripts/serve-local.mjs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "s25",
+        "pattern": {
+          "regexp": "^(ERREUR): (.*)$",
+          "message": 2
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Demarrage du serveur S25",
+          "endsPattern": "S25 disponible :"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "S25 : ouvrir localhost",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "Start-Process 'http://127.0.0.1:4173'"
+      ],
+      "dependsOn": "S25 : serveur local",
+      "problemMatcher": []
+    }
+  ]
+}
