@@ -9,3 +9,7 @@ Thumbs.db
 !.env.example
 *.pem
 *.key
+
+# Captures locales de contrôle visuel
+rapports/s25-*.png
+rapports/affiches-reference.jpg

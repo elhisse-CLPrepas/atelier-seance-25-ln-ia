@@ -24,15 +24,15 @@
 
 :root {
   color-scheme: dark;
-  --background: #081424;
+  --background: #06111f;
   --background-deep: #07101d;
   --surface: #0e2034;
   --surface-alt: #12283e;
   --line: #294158;
   --text: #f5f6f8;
   --muted: #bccbda;
-  --accent: #83e0e8;
-  --gold: #f1cb80;
+  --accent: #43d9e8;
+  --gold: #d8b35f;
   --gold-bright: #ffdc98;
   --radius: 0.8rem;
   --content: 77rem;
@@ -788,4 +788,71 @@ tbody tr:nth-child(even) { background: var(--surface); }
   .calendar, .card, .note, .steps li, .checklist, .accordions details { break-inside: avoid; }
   .block { margin-top: 0.55rem; }
   a { color: var(--accent); }
+}
+
+/* Identité et parcours communs aux ateliers du Module 07. */
+.brand small { display: block; color: var(--muted); font-size: .7rem; font-weight: 400; }
+.hero-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+.hero h1 { font-size: clamp(3.2rem, 5.4vw, 5.5rem); }
+.hero-art.official-poster { max-width: 25rem; margin: 0 auto; border-color: #8d7440; }
+.hero-art.official-poster img { aspect-ratio: auto; height: auto; object-fit: contain; }
+.official-poster figcaption { padding: .8rem .5rem .4rem; color: var(--muted); font-size: .75rem; line-height: 1.5; }
+.poster-preview { display: block; position: relative; width: 100%; padding: 0; border: 0; background: var(--background-deep); color: var(--text); border-radius: .6rem; overflow: hidden; }
+.poster-preview img { width: 100%; height: auto; transition: filter .2s; }
+.poster-preview:hover img { filter: brightness(1.1); }
+.poster-preview > span { display: block; padding: .55rem .8rem; background: #102640; color: var(--accent); font-size: .75rem; font-weight: 700; }
+.session-brief { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; margin-top: 2rem; overflow: hidden; border: 1px solid var(--line); border-radius: .65rem; background: var(--line); }
+.session-brief > span { padding: .85rem 1rem; color: var(--muted); background: var(--surface); font-size: .8rem; }
+.session-brief strong { display: block; color: var(--gold-bright); font-family: var(--display); font-size: 1.65rem; line-height: 1.2; }
+.human-rule { margin-top: 1rem; color: var(--gold-bright); text-align: center; font-size: .85rem; }
+.index-caption { display: block; padding: 0 .7rem .8rem; color: var(--muted); font-size: .68rem; }
+.rubric-label { margin-bottom: .8rem; color: var(--accent); text-transform: uppercase; font-size: .72rem; font-weight: 700; letter-spacing: .07em; }
+.rubric-contract { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem 1.15rem; margin: 1.3rem 0 1.6rem; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: .5rem; }
+.rubric-contract dt { color: var(--gold-bright); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+.rubric-contract dd { margin: .35rem 0 0; color: var(--muted); font-size: .84rem; line-height: 1.6; }
+.rubric-pagination { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.rubric-pagination a { font-size: .8rem; text-decoration: none; }
+.poster-library { margin-top: 2.5rem; }
+.library-heading h3 { margin: .4rem 0 .8rem; font-family: var(--display); font-size: 2.2rem; }
+.library-heading > p:last-child { color: var(--muted); font-size: .9rem; }
+.poster-notice { margin: 1rem 0 1.5rem; padding: .85rem 1rem; background: #262536; border-left: 3px solid var(--gold); color: var(--muted); font-size: .8rem; }
+.poster-notice strong { color: var(--gold-bright); }
+.poster-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem; align-items: start; }
+.poster-card { border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); overflow: hidden; }
+.poster-card .poster-preview { border-radius: 0; }
+.poster-card .poster-preview img { aspect-ratio: 2 / 3; object-fit: contain; background: var(--background-deep); }
+.poster-caption { padding: 1rem; }
+.poster-caption h4 { color: var(--text); }
+.poster-caption p { margin: .5rem 0; color: var(--muted); font-size: .8rem; }
+.poster-caption a { font-size: .75rem; }
+.poster-dialog { width: min(64rem,96vw); max-height: 94dvh; padding: 1.2rem; background: var(--background-deep); border: 1px solid var(--gold); border-radius: .8rem; color: var(--text); overscroll-behavior: contain; }
+.poster-dialog::backdrop { background: #020916eb; }
+.dialog-toolbar { position: sticky; top: -1.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; background: var(--background-deep); z-index: 1; }
+.dialog-toolbar h2 { font-family: var(--body); font-size: 1rem; line-height: 1.4; }
+.poster-dialog > p { font-size: .8rem; color: var(--muted); margin-bottom: 1rem; }
+.poster-dialog > img { width: auto; max-width: 100%; margin-inline: auto; }
+.poster-dialog > a { margin-top: 1rem; }
+body:has(.poster-dialog[open]) { overflow: hidden; }
+.footer-brand > img { margin-bottom: .6rem; }
+@media (max-width: 760px) {
+  .hero-layout { grid-template-columns: 1fr; }
+  .hero-art.official-poster { width: min(100%,25rem); margin-top: 1rem; }
+  .session-brief { grid-template-columns: repeat(2,1fr); }
+  .rubric-contract { grid-template-columns: 1fr; gap: .8rem; }
+  .poster-grid { grid-template-columns: 1fr; }
+  .poster-card { max-width: 28rem; width: 100%; margin-inline: auto; }
+  .brand small { font-size: .65rem; }
+}
+@media print {
+  .rubric-pagination, .poster-dialog, .poster-preview > span { display: none !important; }
+  .rubric-contract, .poster-card, .poster-notice { background: white; border-color: #999; color: black; }
+  .rubric-contract dt, .rubric-contract dd, .rubric-label, .poster-caption p, .poster-caption h4 { color: black; }
+  .poster-grid { grid-template-columns: repeat(2,1fr); }
+  .poster-card { break-inside: avoid; }
+  .hero-art.official-poster { max-width: 12rem; }
+}
+
+@media print {
+  .session-brief strong, .human-rule, .poster-notice strong { color: #694515; }
+  .session-brief > span, .poster-caption a { color: #111; }
 }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 
 const dist = new URL('../dist/', import.meta.url);
@@ -39,3 +40,13 @@ for (const day of [18, 21, 25, 28]) {
 }
 
 console.log('Version générée vérifiée. Ressources, dates du module et chemins relatifs disponibles.');
+
+const posterManifest = JSON.parse(readFileSync(new URL('images/module-07/sources.json', dist), 'utf8'));
+assert.equal(posterManifest.affiches.length, 7, 'Sept affiches distinctes attendues');
+assert.equal(new Set(posterManifest.affiches.map(poster => poster.id)).size, 7);
+for (const poster of posterManifest.affiches) {
+  assert.ok(existsSync(new URL(`images/module-07/${poster.id}.webp`, dist)), `Aperçu absent : ${poster.id}`);
+  const original = readFileSync(new URL(`images/module-07/${poster.id}.png`, dist));
+  assert.equal(createHash('sha256').update(original).digest('hex'), poster.sha256, `Original modifié : ${poster.id}`);
+}
+console.log('Affiches Module 07 vérifiées : sept aperçus et sept originaux intègres.');

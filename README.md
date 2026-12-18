@@ -110,3 +110,14 @@ git push origin main
 ```
 
 `dist/` et `node_modules/` sont générés et exclus de Git. Après un clonage, lancez `npm ci` puis `npm run check` avant le lanceur Windows.
+
+
+## Harmonisation LN-IA du parcours S25
+
+Le site conserve exactement onze rubriques : Accueil, Livrables, Prérequis, Méthode, Démonstration, Atelier pratique, Prompt maître, Contrôle qualité, Exemple, Préparation de S26 et Ressources. La numérotation, les actions, les résultats attendus et les liens précédent/suivant suivent ce même ordre.
+
+La palette bleu nuit, cyan et or reprend les ateliers du Module 07. Le logo accompagne l’en-tête et le pied de page. L’affiche S25 figure à l’accueil ; les sept affiches distinctes du module sont consultables dans Ressources, agrandissables au clavier et téléchargeables en PNG original. Les huit fichiers fournis comprennent deux exemplaires identiques de l’affiche S26 : un seul est publié. Les noms sources et empreintes SHA-256 figurent dans `public/images/module-07/sources.json`.
+
+Certaines affiches portent les dates d’une édition antérieure. Elles sont conservées comme références graphiques et signalées dans la galerie et dans la fenêtre d’agrandissement. Le calendrier du 18 au 28 décembre 2026 du site fait foi.
+
+`npm run check` vérifie aussi la présence des aperçus et l’intégrité des originaux. Le contrôle navigateur local est consigné dans `rapports/verification-harmonisation.json`.

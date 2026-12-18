@@ -1,0 +1,35 @@
+{
+  "rubriques": [
+    "accueil",
+    "livrables",
+    "prerequis",
+    "methode",
+    "demonstration",
+    "atelier",
+    "prompt-maitre",
+    "controle",
+    "exemple",
+    "preparation-s26",
+    "ressources"
+  ],
+  "affiches": 7,
+  "liensVerifies": 32,
+  "dialogueEtFocus": "OK",
+  "checklistPersistante": "OK",
+  "projection": "OK",
+  "largeurs": [
+    {
+      "viewport": 375,
+      "scroll": 375
+    },
+    {
+      "viewport": 768,
+      "scroll": 768
+    },
+    {
+      "viewport": 1440,
+      "scroll": 1440
+    }
+  ],
+  "erreursJavaScript": []
+}

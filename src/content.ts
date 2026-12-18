@@ -179,7 +179,7 @@ export const sections: Section[] = [
         title: 'Déroulé de l’atelier',
         headers: ['Temps écoulé', 'Étape', 'Résultat à montrer'],
         rows: [
-          ['0–15 min', 'Comprendre la règle', 'Une production reliée à un résultat vérifiable.'],
+          ['0–15 min', 'Comprendre la règle et observer la démonstration de 10 min', 'Une production reliée à un résultat vérifiable.'],
           ['15–30 min', 'Cadrer le portfolio', 'Une phrase sur l’activité, le besoin et le destinataire.'],
           ['30–50 min', 'Inventorier', 'Une liste par module, avec les chemins utiles.'],
           ['50–75 min', 'Comparer et sélectionner', 'Six à dix preuves retenues avec une justification.'],
@@ -229,7 +229,7 @@ Voici mon inventaire anonymisé [à compléter].`,
   },
   {
     id: 'controle',
-    nav: 'Contrôle',
+    nav: 'Contrôle qualité',
     title: 'Vérifier le dossier avant S26',
     intro: 'Cochez un point après avoir effectué le contrôle. Le suivi dans le navigateur reste une aide à la relecture. Consignez la décision humaine dans la Preuve 25.',
     blocks: [
@@ -291,7 +291,7 @@ Voici mon inventaire anonymisé [à compléter].`,
   },
   {
     id: 'preparation-s26',
-    nav: 'Préparer S26',
+    nav: 'Préparation de S26',
     title: 'Passer de la sélection au portfolio',
     intro: 'Pour le lundi 21 décembre 2026, apportez votre sélection confirmée, votre matrice, votre avant/après et les chemins vérifiés vers vos productions.',
     blocks: [

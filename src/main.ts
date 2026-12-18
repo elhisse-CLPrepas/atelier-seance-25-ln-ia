@@ -1,9 +1,12 @@
 import './styles.css'
 import { calendar, sections } from './content'
+import { posters } from './posters'
+import { rubricGuides } from './rubrics'
 import type { Block, CalendarEntry, Section } from './types'
 import interLicense from './fonts/OFL-Inter.txt?url'
 import barlowLicense from './fonts/OFL-Barlow-Condensed.txt?url'
 
+if (sections.length !== 11 || new Set(sections.map(section => section.id)).size !== 11) throw new Error('Le parcours doit comporter exactement onze rubriques distinctes')
 const first = sections[0]
 if (!first) throw new Error('Rubrique d’accueil absente')
 
@@ -129,15 +132,41 @@ function renderBlocks(section: Section): string {
   return section.blocks?.map((block, index) => renderBlock(block, `${section.id}-bloc-${index + 1}`)).join('') ?? ''
 }
 
+function renderPosters(): string {
+  return `<div class="poster-library" aria-labelledby="affiches-heading">
+    <div class="library-heading"><p class="eyebrow">Identité visuelle LN-IA</p><h3 id="affiches-heading">Les affiches du Module 07</h3>
+    <p>Sept visuels de référence, de la sélection des preuves à la finale. Cliquez sur une affiche pour l’agrandir.</p></div>
+    <p class="poster-notice"><strong>Repère de calendrier.</strong> Certaines dates intégrées aux affiches proviennent d’une édition antérieure. Pour cet atelier, le calendrier du 18 au 28 décembre 2026 fait foi.</p>
+    <div class="poster-grid">${posters.map(poster => `<article class="poster-card">
+      <button type="button" class="poster-preview" data-poster="${poster.id}" aria-label="Agrandir : ${escapeHtml(poster.title)}">
+        <img src="${publicPath(`images/module-07/${poster.id}.webp`)}" width="${poster.width}" height="${poster.height}" loading="lazy" decoding="async" alt="${escapeHtml(poster.title)} · affiche pédagogique LN-IA" />
+        <span aria-hidden="true">Agrandir ↗</span>
+      </button>
+      <div class="poster-caption"><h4>${escapeHtml(poster.title)}</h4><p>${escapeHtml(poster.description)}</p>
+      <a href="${publicPath(`images/module-07/${poster.id}.png`)}" download>Télécharger l’original PNG ↓</a></div>
+    </article>`).join('')}</div>
+  </div>`
+}
+
 function renderSection(section: Section, index: number): string {
+  const guide = rubricGuides[section.id]
+  const previous = sections[index]
+  const next = sections[index + 2]
   return `
     <section class="lesson-section" id="${escapeHtml(section.id)}" aria-labelledby="titre-${escapeHtml(section.id)}">
+      <p class="rubric-label">Rubrique ${String(index + 2).padStart(2, '0')} / 11 · ${escapeHtml(section.nav)}</p>
       <div class="section-heading">
         <span class="section-number" aria-hidden="true">${String(index + 2).padStart(2, '0')}</span>
         <h2 id="titre-${escapeHtml(section.id)}">${escapeHtml(section.title)}</h2>
       </div>
       ${section.intro ? `<p class="section-intro">${escapeHtml(section.intro)}</p>` : ''}
+      <dl class="rubric-contract"><div><dt>Votre action</dt><dd>${escapeHtml(guide.action)}</dd></div><div><dt>Résultat attendu</dt><dd>${escapeHtml(guide.outcome)}</dd></div></dl>
       ${renderBlocks(section)}
+      ${section.id === 'ressources' ? renderPosters() : ''}
+      <nav class="rubric-pagination" aria-label="Navigation après ${escapeHtml(section.nav)}">
+        ${previous ? `<a href="#${previous.id}">← ${escapeHtml(previous.nav)}</a>` : ''}
+        ${next ? `<a href="#${next.id}">${escapeHtml(next.nav)} →</a>` : '<a href="#accueil">Revenir à l’accueil ↑</a>'}
+      </nav>
     </section>`
 }
 
@@ -156,7 +185,7 @@ header.innerHTML = `
   <div class="container header-inner">
     <a class="brand" href="#accueil" aria-label="LN-IA · Accueil de l’atelier">
       <img src="${publicPath('images/logo-ln-ia.webp')}" width="82" height="41" alt="LN-IA" />
-      <span>Challenge 100 Jours</span>
+      <span>LN-IA <small>Module 07 · Atelier S25</small></span>
     </a>
     <nav class="top-links" aria-label="Accès rapides">
       <a href="#livrables">Livrables</a>
@@ -172,7 +201,7 @@ main.innerHTML = `
     <div class="container">
       <div class="hero-layout">
         <div>
-          <p class="eyebrow">Relance Automne 2026 <span aria-hidden="true">/</span> Module 07 <span aria-hidden="true">/</span> S25</p>
+          <p class="eyebrow">01 / 11 · Accueil <span aria-hidden="true">/</span> Module 07 <span aria-hidden="true">/</span> S25</p>
           <h1 id="titre-accueil">${heroHeading(first)}</h1>
           ${first.intro ? `<p class="hero-lead">${escapeHtml(first.intro)}</p>` : ''}
           <div class="hero-actions">
@@ -181,10 +210,16 @@ main.innerHTML = `
           </div>
           ${currentSession ? `<p class="hero-date">${escapeHtml(currentSession.date)}${currentSession.date.includes('2026') ? '' : ' 2026'}</p>` : ''}
         </div>
-        <div class="hero-art">
-          <img src="${publicPath('images/s25-hero.webp')}" width="1200" height="800" alt="" fetchpriority="high" decoding="async" />
-        </div>
+        <figure class="hero-art official-poster">
+          <button type="button" class="poster-preview" data-poster="s25" aria-label="Agrandir l’affiche officielle S25">
+            <img src="${publicPath('images/module-07/s25.webp')}" width="800" height="1200" alt="Affiche LN-IA S25 : sélectionner les preuves qui démontrent la progression" fetchpriority="high" decoding="async" />
+            <span aria-hidden="true">Explorer l’affiche S25 ↗</span>
+          </button>
+          <figcaption>Le fil conducteur : une production, une compétence, un résultat vérifiable.</figcaption>
+        </figure>
       </div>
+      <div class="session-brief" aria-label="Repères de la séance"><span><strong>11</strong> rubriques</span><span><strong>90–120 min</strong> d’atelier</span><span><strong>3</strong> livrables</span><span><strong>6–10</strong> preuves</span></div>
+      <p class="human-rule">L’IA assiste. L’humain pilote, contrôle et décide.</p>
       ${renderBlocks(first)}
     </div>
   </section>
@@ -192,7 +227,7 @@ main.innerHTML = `
   <div class="container workspace">
     <nav class="section-index" aria-label="Les onze rubriques de l’atelier">
       <div class="index-inner">
-        <p>Parcours de l’atelier</p>
+        <p>Les 11 rubriques</p><small class="index-caption">Sélectionner · prouver · préparer</small>
         <ol>
           ${sections.map((section, index) => `<li><a href="#${escapeHtml(section.id)}"><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${escapeHtml(section.nav)}</a></li>`).join('')}
         </ol>
@@ -200,11 +235,35 @@ main.innerHTML = `
       </div>
     </nav>
     <div class="lesson-content">${sections.slice(1).map(renderSection).join('')}</div>
-  </div>`
+  </div>
+  <dialog class="poster-dialog" aria-labelledby="poster-dialog-title">
+    <div class="dialog-toolbar"><h2 id="poster-dialog-title">Affiche du Module 07</h2><button type="button" class="button secondary" data-close-poster>Fermer ×</button></div>
+    <p>Visuel de référence. Le calendrier de décembre 2026 affiché sur le site fait foi.</p>
+    <img alt="" />
+    <a class="button secondary" data-poster-download download>Télécharger l’original PNG ↓</a>
+  </dialog>`
+
+const posterDialog = main.querySelector<HTMLDialogElement>('.poster-dialog')!
+let posterTrigger: HTMLButtonElement | null = null
+main.addEventListener('click', (event) => {
+  const trigger = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-poster]') : null
+  const poster = posters.find(item => item.id === trigger?.dataset.poster)
+  if (!poster || !trigger) return
+  posterTrigger = trigger
+  posterDialog.querySelector('h2')!.textContent = poster.title
+  const image = posterDialog.querySelector('img')!
+  image.src = publicPath(`images/module-07/${poster.id}.png`)
+  image.alt = `${poster.title} · affiche pédagogique LN-IA`
+  posterDialog.querySelector<HTMLAnchorElement>('[data-poster-download]')!.href = image.src
+  posterDialog.showModal()
+})
+posterDialog.querySelector('[data-close-poster]')?.addEventListener('click', () => posterDialog.close())
+posterDialog.addEventListener('click', event => { if (event.target === posterDialog) posterDialog.close() })
+posterDialog.addEventListener('close', () => posterTrigger?.focus())
 
 footer.innerHTML = `
   <div class="container footer-inner">
-    <div><strong>Laboratoire Numérique IA</strong><p>Challenge 100 Jours · Module 07</p></div>
+    <div class="footer-brand"><img src="${publicPath('images/logo-ln-ia.webp')}" width="96" height="48" alt="Logo LN-IA" loading="lazy" /><strong>Laboratoire Numérique IA</strong><p>Challenge 100 Jours · Module 07</p></div>
     <div class="footer-actions">
       <a href="#accueil">Retour en haut <span aria-hidden="true">↑</span></a>
       <details>
