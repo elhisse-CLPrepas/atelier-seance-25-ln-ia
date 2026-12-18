@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-18T16:33:00.115Z",
+  "url": "https://elhisse-clprepas.github.io/atelier-web-module05-ln-ia/",
+  "browser": "156.0.8078.4",
+  "checks": [
+    {
+      "name": "Application publique HTTP 200",
+      "status": "CONFORME",
+      "detail": "Atelier Web LN-IA — Module 05"
+    },
+    {
+      "name": "Manifeste et mode standalone",
+      "status": "CONFORME",
+      "detail": {
+        "id": "./",
+        "name": "Atelier Web LN-IA — Module 05",
+        "short_name": "Atelier Web",
+        "description": "Du mini-site V1 à une PWA statique déployable : parcours, laboratoire JSON, prompts, ressources et progression locale.",
+        "lang": "fr",
+        "dir": "ltr",
+        "start_url": "./",
+        "scope": "./",
+        "display": "standalone",
+        "orientation": "any",
+        "background_color": "#071a2f",
+        "theme_color": "#071a2f",
+        "icons": [
+          {
+            "src": "./assets/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "./assets/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "./assets/icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Icones PWA accessibles",
+      "status": "CONFORME",
+      "detail": [
+        "192x192",
+        "512x512",
+        "512x512"
+      ]
+    },
+    {
+      "name": "Service worker actif et cache prepare",
+      "status": "CONFORME",
+      "detail": {
+        "scope": "https://elhisse-clprepas.github.io/atelier-web-module05-ln-ia/",
+        "active": "https://elhisse-clprepas.github.io/atelier-web-module05-ln-ia/service-worker.js",
+        "caches": [
+          "lnia-atelier-web-https%3A%2F%2Felhisse-clprepas.github.io%2Fatelier-web-module05-ln-ia%2F-cdae20f414627495"
+        ]
+      }
+    },
+    {
+      "name": "Rechargement du socle sans reseau",
+      "status": "CONFORME",
+      "detail": {
+        "titre": "Atelier Web LN-IA — Module 05",
+        "caracteres": 7021,
+        "mode": "reseau desactive dans le contexte isole"
+      }
+    }
+  ],
+  "limites": "Profil Chromium neuf et isole. Hors connexion simule par le navigateur de test. Aucune installation systeme ni mise a jour entre deux installations existantes. Aucune donnee personnelle utilisee."
+}

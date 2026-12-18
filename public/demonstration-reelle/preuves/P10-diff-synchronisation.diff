@@ -1,0 +1,24 @@
+Fichier : README.md
+@@ -6,7 +6,7 @@ Lire [README-S23.md](README-S23.md) pour lancer un nouveau cas fictif, consulter
+ 
+ ## Versionnement local
+ 
+-Ce dossier possède son propre dépôt Git, distinct du dépôt parent de l’atelier. Sa branche est `main`. Aucun dépôt distant ni publication n’est configuré dans cette intervention.
++Ce dossier possède son propre dépôt Git, distinct du dépôt parent de l’atelier. Sa branche est `main`. Le remote `origin` désigne https://github.com/elhisse-CLPrepas/demonstration-seance-23-ln-ia.git ; `main` suit `origin/main` après le premier push. La synchronisation du dépôt ne publie pas de site GitHub Pages.
+ 
+ Les sources et les preuves historiques S22 sont conservées. Les dépendances node_modules, les nouvelles exécutions fictives, DERNIERE-EXECUTION.html et la sauvegarde avant correction restent sur disque mais sont ignorées. Les captures et résultats sous suivi/preuves-v2 sont des archives historiques versionnées, pas des preuves S23 nouvelles.
+ 
+
+Fichier : VERSIONNEMENT-LOCAL.md
+@@ -11,3 +11,11 @@ Les essais sous executions/ contiennent des dépôts fictifs : ils sont exclus p
+ Validation pédagogique et rendu visuel : non réalisés par cette opération Git. Les contrôles npm run build et npm run check sont exécutés à la racine de l’atelier parent ; ils ne valident pas les scripts historiques S22.
+ 
+ Résultats observés : initialisation main réussie ; 120 fichiers sélectionnés ; exclusions vérifiées par git check-ignore -v ; aucun gitlink de mode 160000 ni sortie générée indexé ; git diff --cached --check sans erreur ; configurations et documentation ajoutées relues. npm.cmd run build et npm.cmd run check réussis dans l’atelier parent. Les espaces Markdown sont conservés avec un attribut whitespace propre aux .md. Le premier commit local enregistre cet état ; aucun remote ni push.
++
++## Synchronisation GitHub
++
++Mandat explicite du pilote : configurer le remote et pousser vers https://github.com/elhisse-CLPrepas/demonstration-seance-23-ln-ia.git . État contrôlé : branche main propre au commit 9db79c3, aucun remote ; git ls-remote sur la destination réussit sans référence, dépôt distant vide.
++
++README actualisé pour préciser la destination. Commandes : git status --short --branch, log -1 --oneline, remote -v et git ls-remote de la destination. Configuration : git remote add origin avec cette URL ; git add README.md VERSIONNEMENT-LOCAL.md ; git diff --cached --check ; relecture git diff --cached ; commit documentaire ; git push -u origin main sans force. Contrôle de clôture : comparaison git rev-parse HEAD avec git ls-remote origin refs/heads/main, état propre et suivi de origin/main. Toutes ces opérations Git ciblent demonstration-seance-23-ln-ia via git -C.
++
++Une première commande PowerShell a échoué à son analyse de guillemets, avant toute exécution ; reprise avec blocs de texte littéraux. Les fichiers applicatifs restent inchangés. Build et check ont réussi lors de la préparation locale précédente ; ils ne sont pas relancés pour ce seul changement documentaire et Git. Aucun réglage Pages, déploiement de site ou modification du dépôt parent.

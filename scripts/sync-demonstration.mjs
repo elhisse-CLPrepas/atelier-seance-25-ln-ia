@@ -1,0 +1,22 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, mkdirSync, cpSync, readdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { resolve, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const source = resolve(process.argv[2] || join(root, 'demonstration-challenge-automne-s25'));
+const pkg = JSON.parse(readFileSync(join(source, 'package.json'), 'utf8'));
+if (pkg.name !== 'demonstration-challenge-automne-s25') throw Error('Mauvais projet source');
+const commit = execFileSync('git', ['rev-parse', 'HEAD'], {cwd:source,encoding:'utf8'}).trim();
+if (execFileSync('git', ['status','--porcelain'], {cwd:source,encoding:'utf8'}).trim()) throw Error('Le projet source doit être propre avant synchronisation');
+const stage = mkdtempSync(join(tmpdir(), 's25-demo-integration-'));
+execFileSync(process.execPath, [join(source,'node_modules/vite/bin/vite.js'),'build','--base=./','--outDir',stage,'--emptyOutDir'], {cwd:source,stdio:'inherit'});
+const target = join(root,'public/demonstration-reelle');
+mkdirSync(target,{recursive:true});
+cpSync(stage,target,{recursive:true});
+const files=[];
+function walk(dir){for(const entry of readdirSync(dir,{withFileTypes:true})){const p=join(dir,entry.name);if(entry.isDirectory())walk(p);else files.push({path:relative(stage,p).replaceAll('\\','/'),sha256:createHash('sha256').update(readFileSync(p)).digest('hex')});}}
+walk(stage);
+writeFileSync(join(target,'synchronisation.json'),JSON.stringify({repository:'https://github.com/elhisse-CLPrepas/demonstration-challenge-automne-s25',version:pkg.version,commit,base:'./',files},null,2)+'\n');
+console.log('Démonstration intégrée :',pkg.version,commit,files.length,'fichiers.');

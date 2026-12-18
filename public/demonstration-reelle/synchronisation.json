@@ -1,0 +1,148 @@
+{
+  "repository": "https://github.com/elhisse-CLPrepas/demonstration-challenge-automne-s25",
+  "version": "1.1.0",
+  "commit": "d2cb868b8d045a053257fee1f2b79fbfefa95e22d0aca8fccb57021494074ddc",
+  "base": "./",
+  "files": [
+    {
+      "path": "assets/index-B9awolN0.css",
+      "sha256": "f9403a9324fba49a90a39e479a5bd89e1f2fac888c53f184981a1a91f7dd1a13"
+    },
+    {
+      "path": "assets/index-BiRyToZn.js",
+      "sha256": "399f3b0a922f6986a16e28d254e33ed8730e0d42a6b9e33512a70212dc7558f9"
+    },
+    {
+      "path": "documents/00-diagnostic-perimetre.md",
+      "sha256": "fb8d4598444606fadbf0036b7d23c94cedf56f8c77d24fc288a921024ada3a40"
+    },
+    {
+      "path": "documents/01-inventaire-productions.md",
+      "sha256": "9e2bfb0a3289021f3e384eb15741129716b355d5c236239d2e6240e7e4a586ab"
+    },
+    {
+      "path": "documents/02-selection-preuves-portfolio.md",
+      "sha256": "2230133ca33e8acff28222622969c5c99f0801d14377e049ecfa2793bf07639f"
+    },
+    {
+      "path": "documents/03-matrice-competences-preuves.md",
+      "sha256": "7249ac4baf98b140f1aa10631be65b648f020560a2da4d9a8ce5d00b4ed69040"
+    },
+    {
+      "path": "documents/04-progression-avant-apres.md",
+      "sha256": "d32338eec814a4b1709f29502cd9717af1374c9ddab4fee4a2fcb05073873b8a"
+    },
+    {
+      "path": "documents/05-preuve-25.md",
+      "sha256": "f717415defed0156fd0fa357886ca80c85d772d7a912c7f026efea3f1f01c291"
+    },
+    {
+      "path": "documents/06-portfolio-preuves-v1.md",
+      "sha256": "bf7880b625ec946777f4b0009bbb160330f9cef2d63aab85817f17cace063ef2"
+    },
+    {
+      "path": "documents/07-rapport-controle-qualite.md",
+      "sha256": "e8288d9de794f20a07f5736c3e599b32832a3c5837e1ff244fa2a5afe879cf2b"
+    },
+    {
+      "path": "documents/08-journal-suivi.md",
+      "sha256": "84cab60078adfa8c769ed888fef1e9f14fed0f6e77718239ecc93152f3e561fa"
+    },
+    {
+      "path": "documents/09-conducteur-seance-et-reponses.md",
+      "sha256": "52ecc24f4ed10151cdbc6759f8076d23cc152977be9f894fd6ea923abe3c863a"
+    },
+    {
+      "path": "index.html",
+      "sha256": "2f1f1998c7613e1e6b1a6c92b279c1bbc111cb0c1cebcf842a29835db28ac154"
+    },
+    {
+      "path": "logo-ln-ia.webp",
+      "sha256": "fad1794fe83e035e0085ad40a1ec4ef9769a3188797e5da952f34aa36068a0c4"
+    },
+    {
+      "path": "preuves/avant-apres.json",
+      "sha256": "73cf98e4d01009ba37a65bdd4cf83592c7c8e6f15816f782b5c7d60063147bac"
+    },
+    {
+      "path": "preuves/correction-palette.diff",
+      "sha256": "3ebbb28c5f707c4d0103db41f827ccaf1fc02e2834c35425439593cd37a3f514"
+    },
+    {
+      "path": "preuves/manifeste.json",
+      "sha256": "036fd71ba48628f8721ed360a4f4d9ab93962b495e39242aaaaad011324cb1a5"
+    },
+    {
+      "path": "preuves/P01.md",
+      "sha256": "dc6fa53eac3ce6b235cc744a1866c49cb7af8ae49d4bd565e0f7850e2ba36285"
+    },
+    {
+      "path": "preuves/P02.md",
+      "sha256": "53f286c073174b6f64f2c502ff96076f2dfbe0b7416e636c23b3b877b66e0d23"
+    },
+    {
+      "path": "preuves/P03.md",
+      "sha256": "84683fedcabf0008344bde9f0c7e9a7a0585fbbd5b4c44fc661e0890f15b6052"
+    },
+    {
+      "path": "preuves/P04.md",
+      "sha256": "c17b71999f4b52da3ff28e024a13b8ce2c28fb26bae032104db416b1b495f6e0"
+    },
+    {
+      "path": "preuves/P05.md",
+      "sha256": "9c52806c409176358a4426a78d833f37c556a64e8c2e4d6bcb08bec0c1508247"
+    },
+    {
+      "path": "preuves/P06.md",
+      "sha256": "44646e9735d42b03644f52341fafac76f1489d649fc1683a65635f2e57d20ca8"
+    },
+    {
+      "path": "preuves/P07.md",
+      "sha256": "1d334cb1ca302c4d92e32d08cbdcbf6bc1f756897094f0ba52b695eb48606499"
+    },
+    {
+      "path": "preuves/P08-manifest.webmanifest",
+      "sha256": "cfb86780af68ab5811ed0834d9ac6ca3aab31ef08192adb9d10e15c0c804694c"
+    },
+    {
+      "path": "preuves/P08-recette-actuelle.json",
+      "sha256": "2f63cfebabf5629e661fa9204ce8957c147cdca503c9bffd8ddb4a8a61dec48d"
+    },
+    {
+      "path": "preuves/P08-service-worker.js",
+      "sha256": "11f1370d532bed6f46adceed950fe6a1f3e7cdd0fdfb9a065a4504fc76b3e78a"
+    },
+    {
+      "path": "preuves/P08.md",
+      "sha256": "39c1541ea7b045801cce0453ec794ede0d0c321e808dbe7f0208e138dcaa4716"
+    },
+    {
+      "path": "preuves/P09-correctif.diff",
+      "sha256": "9dc035eb704f5afc5990246d00353408667cd6d0b615b83a47daa6a937c743fe"
+    },
+    {
+      "path": "preuves/P09-recette-historique.md",
+      "sha256": "5476dcf6c1f9880b1640566558b432732b7a1ee654aad34ff87a81091ef9cab9"
+    },
+    {
+      "path": "preuves/P09.md",
+      "sha256": "f491fafacc9c7128d42cfe20604d254febfe95e6f53b290e61185e61de3cdcef"
+    },
+    {
+      "path": "preuves/P10-diff-synchronisation.diff",
+      "sha256": "012d055f84f9aefd21a9dff1bb064138eba92067068faa330136debf56a59ed3"
+    },
+    {
+      "path": "preuves/P10.md",
+      "sha256": "3d3318d48cf2675356caa4eae827c50187bf576efe27ed0c3444f13adec05db3"
+    },
+    {
+      "path": "preuves/palette-apres.css",
+      "sha256": "da466af067e29ea48fab7019bff73b76065661c5d22ce3feaca84e495c5a697c"
+    },
+    {
+      "path": "preuves/palette-avant.css",
+      "sha256": "f5e01a99dcddc0673bf3cbdd5bc9f7cee76f772553e824482c6530eaaa269a58"
+    }
+  ]
+}

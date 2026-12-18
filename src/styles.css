@@ -888,3 +888,14 @@ body:has(.poster-dialog[open]) { overflow: hidden; }
   .poster-dialog { background: #f7f5ef; }
   .dialog-toolbar { background: #f7f5ef; }
 }
+
+/* Démonstration réelle, intégrée au parcours S25. */
+.real-demo { margin-block: 2rem; min-width: 0; }
+.demo-actions { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-block: 1.2rem; }
+.real-demo-frame { display: block; width: 100%; height: 760px; border: 1px solid #697c88; border-radius: 12px; background: #f5f7fa; margin-top: 1rem; }
+.pilotage-source { max-height: 32rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; font-size: .88rem; line-height: 1.6; background: #edf3f5; color: #173543; border-radius: 8px; }
+@media (max-width: 600px) { .real-demo-frame { height: 640px; } .demo-actions > a { max-width: 100%; white-space: normal; } }
+@media print { .real-demo-frame { display: none; } .pilotage-source { max-height: none; overflow: visible; } }
+
+.real-demo > p { margin-block: 1rem; }
+.real-demo > h3 { margin-block: 1.6rem .8rem; }

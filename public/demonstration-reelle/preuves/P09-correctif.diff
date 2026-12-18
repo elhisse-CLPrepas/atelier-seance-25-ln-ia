@@ -1,0 +1,19 @@
+Fichier : assets/pwa-manager.js
+@@ -5,7 +5,7 @@ const applyButton=document.getElementById('lnia-apply');
+ const versionLabel=document.getElementById('lnia-version');
+ let registration,refreshing=false;
+ let hadController=!!navigator.serviceWorker?.controller;
+-function waiting(){if(registration?.waiting){applyButton.hidden=false;updateStatus.textContent='Nouvelle version téléchargée. Vous pouvez l’appliquer.';return true;}return false;}
++function waiting(){if(registration?.waiting&&navigator.serviceWorker.controller){applyButton.hidden=false;updateStatus.textContent='Nouvelle version téléchargée. Vous pouvez l’appliquer.';return true;}applyButton.hidden=true;return false;}
+ function observe(worker){if(!worker)return;worker.addEventListener('statechange',()=>{
+   if(worker.state==='installed'){if(!waiting())updateStatus.textContent='Application prête pour une consultation hors connexion.';}
+   if(worker.state==='redundant')updateStatus.textContent='Téléchargement interrompu. La version active est conservée ; réessayez.';
+
+Fichier : service-worker.js
+@@ -1,5 +1,5 @@
+ /* Generated placeholders are replaced by tools/build.mjs. */
+-const VERSION="f274379b1011675f";
++const VERSION="23f17d5e1fc8cdde";
+ const PREFIX="lnia-entrepreneur-"+encodeURIComponent(self.registration.scope)+'-';
+ const CACHE=PREFIX+VERSION;
+ const SHELL=["./assets/icons/favicon.svg","./assets/icons/icon-192.png","./assets/icons/icon-512.png","./assets/index-DEONL0VZ.css","./assets/index-pz0bWmAa.js","./assets/ln-ia-palette.css","./assets/ln-ia.css","./assets/ln-ia.js","./assets/logo-LN-IA.png","./assets/og-cover.png","./assets/og-cover.svg","./assets/pwa-manager.js","./index.html","./manifest.webmanifest","./vite.svg"];

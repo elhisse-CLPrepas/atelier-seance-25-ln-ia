@@ -1,0 +1,21 @@
+{
+  "repo": "https://github.com/elhisse-CLPrepas/atelier-seance-25-ln-ia",
+  "avant": "0bf2b15",
+  "apres": "04fe206",
+  "fichier": "src/styles.css",
+  "controle": "Deux versions lues dans Git. Aucune version reconstruite.",
+  "avant_present": true,
+  "apres_present": true,
+  "fond_avant": true,
+  "fond_apres": true,
+  "couleurs_avant": [
+    "#06111f",
+    "#f5f6f8",
+    "#d8b35f"
+  ],
+  "couleurs_apres": [
+    "#f7f5ef",
+    "#14243c",
+    "#efc879"
+  ]
+}

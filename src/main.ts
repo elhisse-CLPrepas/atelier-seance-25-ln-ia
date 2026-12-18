@@ -1,4 +1,7 @@
 import './styles.css'
+import productionInstructions from '../public/pilotage-demonstration/INSTRUCTIONS-PRODUCTION-S25.md?raw'
+import productionPrompt from '../public/pilotage-demonstration/PROMPT-MAITRE-PRODUCTION-S25.md?raw'
+import productionAgents from '../public/pilotage-demonstration/AGENTS.md?raw'
 import { calendar, sections } from './content'
 import { posters } from './posters'
 import { rubricGuides } from './rubrics'
@@ -148,6 +151,33 @@ function renderPosters(): string {
   </div>`
 }
 
+function renderRealDemonstration(): string {
+  const documents = [
+    { name: 'INSTRUCTIONS-PRODUCTION-S25.md', title: 'Instructions de production', text: productionInstructions },
+    { name: 'PROMPT-MAITRE-PRODUCTION-S25.md', title: 'Prompt maître de production', text: productionPrompt },
+    { name: 'AGENTS.md', title: 'AGENTS · Suivi, contrôle et qualité', text: productionAgents },
+  ]
+  return `<div class="real-demo" aria-labelledby="demo-reelle-heading">
+    <h3 id="demo-reelle-heading">Explorer le Challenge Automne réel</h3>
+    <p>Dix preuves documentées, quatorze vues et les sources vérifiables des Modules 01 à 07. La PWA, sa correction avant/après et les productions Git/GitHub S23 sont présentes dans la démonstration.</p>
+    <div class="demo-actions">
+      <a class="button primary" href="${publicPath('demonstration-reelle/index.html')}" target="_blank" rel="noopener">Ouvrir la démonstration intégrée ↗</a>
+      <a class="button secondary" href="https://elhisse-clprepas.github.io/demonstration-challenge-automne-s25/" target="_blank" rel="noopener" data-demo-pages>GitHub Pages de la démonstration ↗</a>
+      <a href="https://github.com/elhisse-CLPrepas/demonstration-challenge-automne-s25" target="_blank" rel="noopener">Consulter le dépôt GitHub ↗</a>
+    </div>
+    <p>La vue ci-dessous est une copie locale versionnée de la démonstration 1.1.0. Pour une projection plus grande, ouvrez-la dans un nouvel onglet. Le lien GitHub Pages donne accès à la version autonome.</p>
+    <iframe class="real-demo-frame" title="Démonstration réelle du Challenge Automne S25" src="${publicPath('demonstration-reelle/index.html')}" loading="lazy"></iframe>
+    <p><a href="${publicPath('demonstration-reelle/synchronisation.json')}">Version, commit source et empreintes de la copie intégrée</a></p>
+    <h3 id="pilotage-demonstration">Les trois fichiers de pilotage</h3>
+    <p>Édition intégrée 1.1 : mandat réel validé, production, suivi et contrôle. Ouvrez chaque document pour le lire ou le copier ; les fichiers Markdown sont également téléchargeables.</p>
+    <div class="accordions">${documents.map((doc, index) => `<details data-pilotage><summary>${escapeHtml(doc.title)}</summary><div>
+      <pre class="pilotage-source" id="pilotage-source-${index}" tabindex="0"><code>${escapeHtml(doc.text)}</code></pre>
+      <div class="prompt-actions"><button type="button" class="button secondary" data-copy="pilotage-source-${index}">Copier le document</button><span role="status" aria-live="polite"></span></div>
+      <a href="${publicPath(`pilotage-demonstration/${doc.name}`)}" download>Télécharger ${escapeHtml(doc.name)} ↓</a>
+    </div></details>`).join('')}</div>
+  </div>`
+}
+
 function renderSection(section: Section, index: number): string {
   const guide = rubricGuides[section.id]
   const previous = sections[index]
@@ -162,6 +192,7 @@ function renderSection(section: Section, index: number): string {
       ${section.intro ? `<p class="section-intro">${escapeHtml(section.intro)}</p>` : ''}
       <dl class="rubric-contract"><div><dt>Votre action</dt><dd>${escapeHtml(guide.action)}</dd></div><div><dt>Résultat attendu</dt><dd>${escapeHtml(guide.outcome)}</dd></div></dl>
       ${renderBlocks(section)}
+      ${section.id === 'demonstration' ? renderRealDemonstration() : ''}
       ${section.id === 'ressources' ? renderPosters() : ''}
       <nav class="rubric-pagination" aria-label="Navigation après ${escapeHtml(section.nav)}">
         ${previous ? `<a href="#${previous.id}">← ${escapeHtml(previous.nav)}</a>` : ''}
@@ -188,6 +219,7 @@ header.innerHTML = `
       <span>LN-IA <small>Module 07 · Atelier S25</small></span>
     </a>
     <nav class="top-links" aria-label="Accès rapides">
+      <a href="#demonstration">Démonstration</a>
       <a href="#livrables">Livrables</a>
       <a href="#atelier">Atelier</a>
       <a href="#ressources">Ressources</a>
@@ -321,7 +353,7 @@ main.addEventListener('click', async (event) => {
   if (!code || !status) return
   try {
     await navigator.clipboard.writeText(code.textContent ?? '')
-    status.textContent = 'Prompt copié.'
+    status.textContent = 'Texte copié.'
   } catch {
     const range = document.createRange()
     range.selectNodeContents(code)

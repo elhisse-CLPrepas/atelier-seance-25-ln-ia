@@ -121,3 +121,13 @@ La palette reprend S24 et les ateliers précédents : fond papier ivoire, cartes
 Certaines affiches portent les dates d’une édition antérieure. Elles sont conservées comme références graphiques et signalées dans la galerie et dans la fenêtre d’agrandissement. Le calendrier du 18 au 28 décembre 2026 du site fait foi.
 
 `npm run check` vérifie aussi la présence des aperçus et l’intégrité des originaux. Le contrôle navigateur local est consigné dans `rapports/verification-harmonisation.json`.
+
+## Démonstration réelle intégrée
+
+La rubrique [Démonstration](https://elhisse-clprepas.github.io/atelier-seance-25-ln-ia/#demonstration) présente le cas réel du Challenge Automne M01–M07 : dix preuves, dont PWA, correction avant/après et productions Git/GitHub S23.
+
+- Copie complète et autonome dans `public/demonstration-reelle/`, visible dans le cadre intégré et ouvrable dans un onglet.
+- [GitHub Pages de la démonstration](https://elhisse-clprepas.github.io/demonstration-challenge-automne-s25/) et [dépôt source](https://github.com/elhisse-CLPrepas/demonstration-challenge-automne-s25).
+- Instructions, prompt maître et AGENTS dans `public/pilotage-demonstration/` : lecture, copie et téléchargement dans le support.
+- Actualisation explicite : `node scripts/sync-demonstration.mjs [chemin-du-depot-autonome]`, puis `npm run check`. Le dépôt source doit être propre et ses dépendances installées. Le build ordinaire utilise la copie déjà versionnée.
+- Provenance : `public/demonstration-reelle/synchronisation.json`. Compte rendu : `rapports/INTEGRATION-DEMONSTRATION-S25.md`.

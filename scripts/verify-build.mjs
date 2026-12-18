@@ -50,3 +50,24 @@ for (const poster of posterManifest.affiches) {
   assert.equal(createHash('sha256').update(original).digest('hex'), poster.sha256, `Original modifié : ${poster.id}`);
 }
 console.log('Affiches Module 07 vérifiées : sept aperçus et sept originaux intègres.');
+
+const integrated = new URL('demonstration-reelle/', dist);
+const sync = JSON.parse(readFileSync(new URL('synchronisation.json', integrated), 'utf8'));
+assert.equal(sync.base, './');
+assert.equal(sync.version, '1.1.0');
+assert.match(sync.commit, /^[a-f0-9]{40,64}$/);
+for (const file of sync.files) {
+  assert.ok(!file.path.includes('..') && !file.path.startsWith('/'), 'Chemin intégré invalide');
+  assert.equal(createHash('sha256').update(readFileSync(new URL(file.path, integrated))).digest('hex'), file.sha256, `Copie intégrée modifiée : ${file.path}`);
+}
+const embedded = readFileSync(new URL('index.html', integrated), 'utf8');
+assert.match(embedded, /src="\.\/assets\//);
+assert.ok(!embedded.includes('src="/demonstration-challenge-automne-s25/'));
+const proofs = JSON.parse(readFileSync(new URL('preuves/manifeste.json', integrated), 'utf8')).preuves;
+assert.equal(proofs.length, 10);
+assert.equal(new Set(proofs.map(item => item.id)).size, 10);
+for (const name of ['AGENTS.md','INSTRUCTIONS-PRODUCTION-S25.md','PROMPT-MAITRE-PRODUCTION-S25.md']) {
+  const text = readFileSync(new URL('pilotage-demonstration/'+name,dist),'utf8');
+  assert.ok(text.length > 1000 && text.includes('réel'), 'Document de pilotage incomplet : '+name);
+}
+console.log(`Démonstration intégrée vérifiée : ${sync.files.length} fichiers intègres, dix preuves et trois documents de pilotage.`);

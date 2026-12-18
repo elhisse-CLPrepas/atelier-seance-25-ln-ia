@@ -133,39 +133,15 @@ export const sections: Section[] = [
   {
     id: 'demonstration',
     nav: 'Démonstration',
-    title: 'Du premier tri à la sélection finale',
-    intro: 'En dix minutes, comparez dix éléments pour une petite structure locale qui a besoin de supports numériques clairs, testés et organisés. Le cas ci-dessous est fictif.',
+    title: 'Les preuves réelles du Challenge Automne',
+    intro: 'Explorez les réalisations du dispositif sur les Modules 01 à 07. Ouvrez les sources, comparez les versions et observez les contrôles : dix preuves traçables, sans parcours individuel inventé.',
     blocks: [
-      {
-        type: 'steps',
-        items: [
-          { tag: '0–3 min', title: 'Vérifier la recevabilité', text: 'Ouvrez les éléments, vérifiez que le candidat les comprend, retirez de la présentation les données sensibles et signalez tout résultat à confirmer.' },
-          { tag: '3–7 min', title: 'Noter et comparer', text: 'Donnez de 0 à 2 points sur chacun des cinq critères. Comparez la capture finale au mini-site testable. Retenez le mini-site comme preuve principale.' },
-          { tag: '7–10 min', title: 'Vérifier la couverture', text: 'Justifiez les six preuves retenues, la présence de M05 et M06 ainsi que les quatre éléments à écarter ou à renforcer.' },
-        ],
-      },
-      {
-        type: 'table',
-        title: 'Grille appliquée au cas de démonstration',
-        headers: ['Élément inventorié', 'Score / 10', 'Décision et motif'],
-        rows: [
-          ['M01 · Cadrage du besoin', '8', 'Retenir. Il précise le contexte.'],
-          ['M02 · Prompt générique seul', '4', 'Écarter comme preuve autonome. Le résultat reste à relier.'],
-          ['M03 · V1, V2 et contrôle', '9', 'Retenir. La progression est vérifiable.'],
-          ['M04 · Message anonymisé', '8', 'Retenir. Il montre l’adaptation au public.'],
-          ['M04 · Message avec numéro privé', 'Non noté', 'Renforcer. Préparer une copie sans donnée privée.'],
-          ['M05 · Mini-site testé', '10', 'Retenir. Il présente une production vérifiable.'],
-          ['M05 · Capture finale seule', '5', 'Écarter comme preuve autonome. Elle répète le mini-site.'],
-          ['M06 · README de déploiement', '9', 'Retenir. Il montre une méthode reproductible.'],
-          ['M06 · Checklist de sécurité', '8', 'Retenir. Elle montre un contrôle distinct.'],
-          ['M06 · Archive ZIP non testée', 'Non noté', 'Renforcer. Ouvrir et vérifier l’archive.'],
-        ],
-      },
-      {
-        type: 'note',
-        title: 'Barème sur 10',
-        text: 'Notez la pertinence, la vérifiabilité, l’explicabilité, l’apport distinct et l’usage professionnel. De 8 à 10, envisagez de retenir. De 5 à 7, envisagez de renforcer. De 0 à 4, envisagez d’écarter. Justifiez la décision finale, notamment en cas de doublon.',
-      },
+      { type: 'steps', title: 'Parcours conseillé en dix minutes', items: [
+        { tag: '0–3 min', title: 'Situer le corpus réel', text: 'Ouvrez le diagnostic, la sélection et la matrice. Identifiez le dispositif, les modules couverts et les limites d’attribution.' },
+        { tag: '3–7 min', title: 'Examiner trois preuves solides', text: 'Dans la vue Productions GitHub, examinez P08 PWA, P09 correction avant/après et P10 atelier Git/GitHub S23. Retrouvez les sources, commits et résultats réellement observés.' },
+        { tag: '7–10 min', title: 'Comprendre et reprendre la méthode', text: 'Parcourez les organigrammes, l’algorithme de sélection et le rapport qualité. Consultez ensuite les trois fichiers de pilotage et transposez la méthode à vos productions.' },
+      ] },
+      { type: 'note', title: 'Repère pédagogique', text: 'Le portfolio présenté documente les réalisations du Challenge Automne. Les tests actuels sont distingués des recettes historiques ; la publication ne vaut pas validation pédagogique individuelle. La suite est l’assemblage du portfolio V1 en S26.' },
     ],
   },
   {

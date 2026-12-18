@@ -8,3 +8,8 @@
 *.cmd text eol=crlf
 *.md whitespace=-blank-at-eol
 src/fonts/OFL-*.txt whitespace=-blank-at-eol
+
+# Preserve exact bytes and checksums of the autonomous demo snapshot.
+public/demonstration-reelle/** -text
+*.diff whitespace=-blank-at-eol
+public/demonstration-reelle/** whitespace=cr-at-eol,-blank-at-eol
