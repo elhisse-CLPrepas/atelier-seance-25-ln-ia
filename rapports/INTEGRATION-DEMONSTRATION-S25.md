@@ -16,3 +16,12 @@ La copie est versionnée ; le build S25 ne dépend pas du dépôt imbriqué. Pou
 - Les modifications préexistantes des affiches S28, de leur manifeste et de `src/posters.ts` sont conservées et exclues du commit d’intégration.
 
 La vérification publique est exécutée après le déploiement et enregistrée séparément.
+
+## Publication vérifiée
+
+- Commit de déploiement : `11a3017a079c337a7437f9bbccdcbb4b287c087dbaaedd585bf0956b12e15ebd`.
+- [Workflow GitHub Pages réussi](https://github.com/elhisse-CLPrepas/atelier-seance-25-ln-ia/actions/runs/50363440338).
+- [Support S25, rubrique Démonstration](https://elhisse-clprepas.github.io/atelier-seance-25-ln-ia/#demonstration).
+- [Copie intégrée en grand](https://elhisse-clprepas.github.io/atelier-seance-25-ln-ia/demonstration-reelle/).
+- Recette publique : **29/29 contrôles réussis**, même périmètre que la recette locale ; aucune exception JavaScript ni ressource en erreur. Résultats : `recette-integration-public.json`.
+- La validation pédagogique et l’assemblage du portfolio individuel restent les prochaines actions en S26.
